@@ -33,7 +33,7 @@ import {
   type EntryFormValues,
   type Notice,
 } from "./ui/admin.js";
-import type { SiteInfo } from "./ui/pages.js";
+import type { SiteInfo } from "./ui/layout.js";
 
 export interface AdminDependencies {
   readonly registry: Registry;

@@ -60,7 +60,9 @@ describe("homepage", () => {
     expect(response.headers["content-type"]).toBe("text/html; charset=utf-8");
     const body = response.body;
 
-    expect(body).toContain("<h1>Credimi Test Federation</h1>");
+    expect(body).toContain(
+      '<h1 class="section-intro-title" id="page-title">Credimi Test Federation</h1>',
+    );
     expect(body).toContain(ENTITY_ID);
     expect(body).toContain("Operational");
     expect(body).toContain(`${ENTITY_ID}/.well-known/openid-federation`);
@@ -155,6 +157,24 @@ describe("every HTML page", () => {
       expect(anchor).toMatch(/rel="noopener"/);
     }
     expect(body).toContain('src="/assets/brand/logos/credimi_logo-transp_white.svg"');
+
+    // DESIGN.md §8: the 32px mark with the project title in the topbar, never a wordmark.
+    expect(body).toMatch(
+      /<a class="topbar-brand" href="\/">\s*<img\s+class="topbar-logo"\s+src="\/assets\/brand\/logos\/credimi_logo\.svg"\s+alt="Credimi"/,
+    );
+    expect(body).toContain('<span class="topbar-project-title">Credimi Test Federation</span>');
+
+    // DESIGN.md §8: the ForkBomb attribution sub-bar comes before the closing Extras strip.
+    const attribution = body.indexOf('<div class="footer-sub-bar">');
+    expect(attribution).toBeGreaterThan(-1);
+    expect(attribution).toBeLessThan(body.indexOf('class="credimi-extras-bar-footer"'));
+    expect(body).toMatch(
+      /<a href="https:\/\/forkbomb\.solutions\/" target="_blank" rel="noopener">ForkBomb BV<\/a>/,
+    );
+
+    // DESIGN.md §8: every page opens with the hero band, its title the page's only h1.
+    expect(body).toMatch(/<main id="main">\s*<section class="hero-band"/);
+    expect([...body.matchAll(/<h1[\s>]/g)]).toHaveLength(1);
 
     // Navigation.
     expect(body).toContain('href="/docs"');

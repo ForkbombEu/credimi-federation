@@ -185,7 +185,7 @@ describe("admin registry changes", () => {
       },
     ]);
     const dashboard = await get(app, response.headers.location ?? "", session);
-    expect(dashboard.body).toContain("Added <code>");
+    expect(dashboard.body).toContain(`Added <span class="data">${ISSUER}</span>`);
     expect(dashboard.body).toContain("The change is live.");
   });
 

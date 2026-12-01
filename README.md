@@ -277,17 +277,24 @@ save an invalid one.
 
 ### Homepage
 
-`/` shows the federation name and Entity Identifier, a notice that this is a
-Credimi-operated test federation, the Trust Anchor status (signing key loaded,
-Entity Configuration issue and expiry time, enabled subordinates), the
-advertised federation endpoints, the public signing key IDs, and every
-registered subordinate with its entity types, status and key IDs.
+`/` opens with an indigo hero band: the federation name, what the Trust
+Anchor does, its two main actions, a three-step summary (registered entities,
+signed statements, verifiable Trust Chain) and a fact strip with the
+specification, Entity Identifier, subordinate count and expiry of the Entity
+Configuration. Below it follow a notice that this is a Credimi-operated test
+federation, the Trust Anchor status (Entity Configuration issue and expiry
+time), the advertised federation endpoints, the public signing key IDs, and
+every registered subordinate with its entity types, status and key IDs.
+
+Every page follows the Credimi Extras design in [DESIGN.md](DESIGN.md): the
+topbar pairs the Credimi mark with the federation name, and the footer closes
+with the ForkBomb BV attribution and the Credimi Extras strip.
 
 ### Inspecting and downloading statements
 
 - **Download Entity Configuration** saves the signed JWT;
-  **Inspect Entity Configuration** (`/inspect`) shows its decoded JOSE header
-  and claims next to the compact JWT.
+  **Inspect Entity Configuration** (`/inspect`) shows its decoded claims and
+  JOSE header above the compact JWT.
 - In the subordinate table, **Inspect** (`/inspect?sub=…`) and **Download**
   do the same for each enabled subordinate's Subordinate Statement. Disabled
   entries have no published statement.
@@ -320,8 +327,8 @@ testing deployments.
 - **Add subordinate** asks for the Entity Identifier, entity types (separated
   by spaces or commas), the public keys exactly as the subordinate's operator
   sent them (a JWK Set, an array of JWKs or one JWK), and optionally a metadata
-  policy and constraints as JSON. New entries start disabled unless you tick
-  **Enabled**. If anything is invalid, nothing is saved and the form lists the
+  policy and constraints as JSON. New entries start disabled unless you switch
+  on **Enabled**. If anything is invalid, nothing is saved and the form lists the
   problems.
 - **Check live keys** fetches the subordinate's Entity Configuration and
   reports whether it is reachable, self-issued, signed with a pinned key,

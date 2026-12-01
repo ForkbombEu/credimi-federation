@@ -10,6 +10,26 @@
   outline-offset: 2px;
 }
 
+/*
+  The brand sets section descriptions in --fg-muted, 2.39:1 on the lavender
+  wash and below WCAG AA for body copy (directives/HITL.md hitl-0008).
+  The hero band's own, more specific rule keeps its white text.
+*/
+.section-intro-description p {
+  color: var(--fg-subtle);
+}
+
+/* A short page still ends with the footer at the bottom of the window. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
 /* --- Credimi Extras strips (DESIGN.md §13) --- */
 .credimi-extras-bar {
   background: var(--brand-secondary);
@@ -39,7 +59,8 @@
 }
 
 .credimi-extras-bar a,
-.credimi-extras-bar-footer a {
+.credimi-extras-bar-footer a,
+.footer-sub-bar a {
   color: inherit;
 }
 
@@ -69,123 +90,35 @@
   flex: 0 0 auto;
 }
 
-/* --- Topbar on narrow screens: the brand rule lets it wrap, so let it grow --- */
-@media (max-width: 480px) {
-  .topbar {
-    height: auto;
-    min-height: var(--topbar-height);
-  }
-}
-
-/* --- Page content --- */
-.page-section {
-  margin-bottom: var(--space-10);
-}
-
-.page-title {
-  margin-bottom: var(--space-2);
-}
-
-.entity-id {
-  margin-bottom: var(--space-4);
-}
-
-.entity-id .inline-code {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-size: var(--fs-base);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-  margin-bottom: var(--space-6);
-}
-
-/* The brand .hero p colour (--fg-muted on lavender) is below WCAG AA for body copy. */
-.hero .hero-lead {
-  color: var(--fg-subtle);
-}
-
-.section-note {
-  margin-bottom: var(--space-6);
-  margin-top: var(--space-3);
-  font-size: var(--fs-sm);
-  color: var(--fg-subtle);
-  max-width: 72ch;
-}
-
-.breadcrumb {
-  font-size: var(--fs-sm);
-  color: var(--fg-subtle);
-  margin-bottom: var(--space-6);
-}
-
-.test-table code,
-.dl code {
+/* --- Identifiers: Entity Identifiers, URLs and key IDs break anywhere --- */
+.hero-facts dd,
+.hero-band .data,
+.entity-ref,
+.endpoint-url,
+.kid {
   overflow-wrap: anywhere;
 }
 
 .kid,
-.entity-ref,
-.endpoint-url {
-  font-size: var(--fs-xs);
-  word-break: break-all;
-}
-
 .entity-type {
-  display: inline-block;
-  margin: 0 var(--space-1) var(--space-1) 0;
+  display: block;
 }
 
-.empty-state {
-  text-align: center;
-  padding: var(--space-10) var(--space-6);
+.test-table .kid,
+.test-table .entity-ref,
+.test-table .endpoint-url {
+  font-size: var(--fs-xs);
 }
 
-.empty-state p + p {
-  margin-top: var(--space-2);
-  color: var(--fg-subtle);
-}
-
-pre.jwt code {
-  white-space: pre-wrap;
-  word-break: break-all;
-}
-
-/* --- Info alert (DESIGN.md §11) --- */
-.alert {
-  display: flex;
-  gap: var(--space-3);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.6);
-  padding: var(--space-4);
+/* --- Page content --- */
+.page-section .alert:not(.alert-floating) {
   margin-bottom: var(--space-8);
-  font-size: var(--fs-base);
-}
-
-.alert-info {
-  color: var(--info);
-}
-
-.alert-success {
-  color: var(--success-border);
-}
-
-.alert-destructive {
-  color: var(--destructive);
-}
-
-.alert code {
-  overflow-wrap: anywhere;
 }
 
 .issue-list {
   margin: var(--space-2) 0 0;
   padding-left: var(--space-5);
+  font-size: var(--fs-base);
 }
 
 /* zod reports multi-line issues ("✖ … → at …"); keep their line breaks. */
@@ -193,24 +126,36 @@ pre.jwt code {
   white-space: pre-line;
 }
 
-.alert-icon {
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
+.page-actions {
+  margin-top: var(--space-8);
 }
 
-.alert-title {
-  font-size: var(--fs-md);
-  font-weight: 500;
-  margin-bottom: var(--space-1);
+.empty-state {
+  text-align: center;
+}
+
+.empty-state p + p {
+  margin-top: var(--space-2);
+  color: var(--fg-subtle);
+}
+
+.output-groups {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.output-group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* A compact JWT is one long token: wrap it instead of scrolling sideways. */
+code.jwt {
+  white-space: pre-wrap;
+  word-break: break-all;
 }
 
 /* --- API docs (Stoplight Elements) --- */
-.api-docs {
-  background: var(--bg);
-}
-
 .api-docs elements-api {
   display: block;
   height: calc(100vh - var(--topbar-height));
@@ -238,25 +183,14 @@ pre.jwt code {
   color: var(--brand-primary);
 }
 
-.login-card {
-  max-width: 420px;
-  margin: var(--space-10) auto;
-}
-
 .admin-form {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-8);
   max-width: 80ch;
 }
 
-.field {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.field label {
-  font-size: var(--fs-base);
-  font-weight: 500;
+.login-form {
+  max-width: 420px;
 }
 
 .field-hint {
@@ -264,70 +198,17 @@ pre.jwt code {
   color: var(--fg-subtle);
 }
 
-/* DESIGN.md §11 inputs; the brand sheet styles only text and search fields. */
-input[type="password"],
-textarea {
-  font-size: var(--fs-base);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--bg);
-  color: var(--fg);
-  width: 100%;
-  transition:
-    border-color 200ms ease-out,
-    box-shadow 200ms ease-out;
-}
-
-input[type="password"] {
-  font-family: var(--font-sans);
-  height: 36px;
-  padding: 0 var(--space-4);
-}
-
-textarea {
+/* JSON input is code (DESIGN.md §6): monospace, unlike the brand's Inter fields. */
+.form-field textarea.code-input {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  padding: var(--space-3) var(--space-4);
-  resize: vertical;
-}
-
-input[type="password"]:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px oklch(0.2955 0.1659 277.31 / 0.18);
-}
-
-.field-check {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.field-check input {
-  flex: 0 0 auto;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  accent-color: var(--brand-primary);
-}
-
-.field-check label {
-  font-weight: 400;
-}
-
-.form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
 }
 
 .row-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
-  font-size: var(--fs-sm);
+  gap: var(--space-2);
 }
 
 .status-fail {
@@ -354,21 +235,16 @@ textarea:focus {
   .stack-table td {
     display: block;
     border-bottom: none;
-    padding: var(--space-1) var(--space-2);
+    padding: var(--space-1) var(--space-3);
   }
 
   .stack-table td::before {
     content: attr(data-label);
     display: block;
     font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--fg-subtle);
+    font-weight: 500;
+    color: var(--brand-primary);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .stack-table .inline-code {
-    white-space: normal;
-    overflow-wrap: anywhere;
+    letter-spacing: 0.14em;
   }
 }

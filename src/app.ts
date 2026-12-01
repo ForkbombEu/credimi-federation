@@ -17,6 +17,7 @@ import { loadOpenApi } from "./openapi.js";
 import { Registry, type RegistrySources } from "./registry.js";
 import { sendPage } from "./responses.js";
 import { AdminSessions } from "./sessions.js";
+import type { SiteInfo } from "./ui/layout.js";
 import {
   docsPage,
   DOCS_SCRIPT_URL,
@@ -25,7 +26,6 @@ import {
   homePage,
   inspectPage,
   notFoundPage,
-  type SiteInfo,
 } from "./ui/pages.js";
 
 export interface AppDependencies {

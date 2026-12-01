@@ -87,13 +87,6 @@ describe("homepage", () => {
     expect(body).not.toContain(`/federation_fetch?sub=${encodeURIComponent(DISABLED)}`);
   });
 
-  it("states that this is a test federation without official recognition", async () => {
-    const { app } = await site();
-    const body = (await get(app, "/")).body;
-    expect(body).toContain("A Credimi-operated test federation");
-    expect(body).toContain("not an officially recognized EUDI Wallet or IT-Wallet Trust Anchor");
-  });
-
   it("escapes registry content", async () => {
     const { app } = await site();
     const body = (await get(app, "/")).body;

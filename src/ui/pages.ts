@@ -5,7 +5,7 @@
 import type { FederationEndpoints } from "../federation.js";
 import type { Subordinate } from "../subordinates.js";
 import { html, type SafeHtml } from "./html.js";
-import { ICON_INFO, ICON_KEY_ROUND, ICON_LIST_CHECKS, ICON_SHIELD_CHECK } from "./icons.js";
+import { ICON_KEY_ROUND, ICON_LIST_CHECKS, ICON_SHIELD_CHECK } from "./icons.js";
 import {
   codeOutput,
   countChip,
@@ -184,33 +184,31 @@ export function homePage(model: HomeModel): string {
   );
 
   const subordinates = pageSection(
-    html`${testFederationNotice()}${
-      model.subordinates.length === 0
-        ? html`<div class="empty-state">
-            <p><strong>No subordinate entities are registered yet.</strong></p>
-            <p>
-              Entities join by giving the federation operator their Entity Identifier and public
-              federation keys. See the
-              <a href="${REPOSITORY_URL}#registering-a-subordinate">registration guide</a>.
-            </p>
-          </div>`
-        : html`<div class="test-table-wrap">
-            <table class="test-table stack-table">
-              <thead>
-                <tr>
-                  <th scope="col">Entity Identifier</th>
-                  <th scope="col">Entity types</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Key IDs</th>
-                  <th scope="col">Subordinate Statement</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${model.subordinates.map(subordinateRow)}
-              </tbody>
-            </table>
-          </div>`
-    }`,
+    model.subordinates.length === 0
+      ? html`<div class="empty-state">
+          <p><strong>No subordinate entities are registered yet.</strong></p>
+          <p>
+            Entities join by giving the federation operator their Entity Identifier and public
+            federation keys. See the
+            <a href="${REPOSITORY_URL}#registering-a-subordinate">registration guide</a>.
+          </p>
+        </div>`
+      : html`<div class="test-table-wrap">
+          <table class="test-table stack-table">
+            <thead>
+              <tr>
+                <th scope="col">Entity Identifier</th>
+                <th scope="col">Entity types</th>
+                <th scope="col">Status</th>
+                <th scope="col">Key IDs</th>
+                <th scope="col">Subordinate Statement</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${model.subordinates.map(subordinateRow)}
+            </tbody>
+          </table>
+        </div>`,
     {
       intro: {
         id: "subordinates",
@@ -318,23 +316,6 @@ export function docsPage(site: SiteInfo): string {
     head: html`<link rel="stylesheet" href="${DOCS_STYLE_URL}" />
       <script src="${DOCS_SCRIPT_URL}" defer></script>`,
   });
-}
-
-/** One line: the brand's `.alert-body` keeps white space (`pre-wrap`). */
-const TEST_FEDERATION_NOTICE =
-  "This Trust Anchor is operated by Credimi for development and interoperability testing. " +
-  "It is not an officially recognized EUDI Wallet or IT-Wallet Trust Anchor, is not listed " +
-  "in any EU or national trusted list, and membership here confers no accreditation or " +
-  "certification.";
-
-function testFederationNotice(): SafeHtml {
-  return html`<aside class="alert alert-info" role="note" aria-labelledby="notice-title">
-    ${ICON_INFO}
-    <div>
-      <p class="alert-title" id="notice-title">A Credimi-operated test federation</p>
-      <p class="alert-body">${TEST_FEDERATION_NOTICE}</p>
-    </div>
-  </aside>`;
 }
 
 /** A link card (DESIGN.md §11) that opens the endpoint in a new tab. */

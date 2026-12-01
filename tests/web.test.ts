@@ -54,12 +54,18 @@ const HTML_PAGES = [
 
 describe("homepage", () => {
   it("shows identity, status, endpoints, keys and subordinates", async () => {
-    const { app, key } = await site();
+    const { app, key, subordinates } = await site();
     const response = await get(app, "/");
     expect(response.statusCode).toBe(200);
     expect(response.headers["content-type"]).toBe("text/html; charset=utf-8");
     const body = response.body;
 
+    // Subordinate key IDs are shortened in the table; the full kid is the hover title.
+    for (const subordinate of subordinates) {
+      for (const jwk of subordinate.jwks.keys) {
+        expect(body).toContain(`title="${jwk.kid ?? "missing kid"}">${jwk.kid ?? ""}</span>`);
+      }
+    }
     expect(body).toContain(
       '<h1 class="section-intro-title" id="page-title">Credimi Test Federation</h1>',
     );

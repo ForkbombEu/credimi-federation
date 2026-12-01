@@ -346,9 +346,11 @@ export function entityTypeList(entityTypes: readonly string[]): SafeHtml {
       >`;
 }
 
-/** Key IDs as data, one per line. */
+/** Key IDs as data, one per line, shortened; the full kid shows on hover. */
 export function keyIdList(subordinate: Subordinate): SafeHtml {
-  return html`${subordinate.jwks.keys.map((key) => html`<span class="data kid">${key.kid}</span>`)}`;
+  return html`${subordinate.jwks.keys.map(
+    (key) => html`<span class="data kid kid-short" title="${key.kid}">${key.kid}</span>`,
+  )}`;
 }
 
 function subordinateRow(subordinate: Subordinate): SafeHtml {

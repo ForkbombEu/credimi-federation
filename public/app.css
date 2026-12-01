@@ -102,6 +102,14 @@ main {
   display: block;
 }
 
+/* A subordinate's kid keeps its column narrow; the title attribute shows it in full. */
+.kid-short {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /*
   Entity type pills (DESIGN.md §14), one modifier per role. Text takes the
   darker shade of each role colour: the brand badge shades of issuer and

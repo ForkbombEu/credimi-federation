@@ -30,6 +30,8 @@ export interface HeroFlowStep {
   readonly title: string;
   /** Formats, protocols or standards, joined by ` · `. */
   readonly detail: string;
+  /** Tints the icon tile and detail in that role's colours; lavender and indigo without. */
+  readonly role?: "wallet" | "issuer" | "verifier" | "credential";
 }
 
 /** One column of the hero fact strip. */
@@ -78,7 +80,9 @@ export function pageHero(hero: PageHero): SafeHtml {
               <ol class="hero-flow" aria-label="How it works">
                 ${flow.map(
                   (step) =>
-                    html`<li>
+                    html`<li
+                      class="${step.role === undefined ? undefined : `hero-flow-${step.role}`}"
+                    >
                       <span class="hero-flow-icon" aria-hidden="true">${step.icon}</span>
                       <div>
                         <p class="hero-flow-title">${step.title}</p>

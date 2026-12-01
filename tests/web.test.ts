@@ -64,9 +64,11 @@ describe("homepage", () => {
       '<h1 class="section-intro-title" id="page-title">Credimi Test Federation</h1>',
     );
     expect(body).toContain(ENTITY_ID);
-    expect(body).toContain("Operational");
     expect(body).toContain(`${ENTITY_ID}/.well-known/openid-federation`);
-    expect(body).toContain(`${ENTITY_ID}/federation_fetch`);
+    // The fetch card opens the first enabled subordinate's statement, not a bare 400.
+    expect(body).toContain(
+      `class="link-card" href="${ENTITY_ID}/federation_fetch?sub=${encodeURIComponent(ISSUER)}"`,
+    );
     expect(body).toContain(`${ENTITY_ID}/federation_list`);
     expect(body).toContain(key.kid);
     expect(body).toContain(ISSUER);

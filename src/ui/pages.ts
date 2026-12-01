@@ -80,16 +80,19 @@ export function homePage(model: HomeModel): string {
         icon: ICON_LIST_CHECKS,
         title: "Registered entities",
         detail: "Entity Identifier · pinned JWK Set",
+        role: "issuer",
       },
       {
         icon: ICON_KEY_ROUND,
         title: "Signed statements",
         detail: `${algorithms} · entity-statement+jwt`,
+        role: "wallet",
       },
       {
         icon: ICON_SHIELD_CHECK,
         title: "Verifiable Trust Chain",
         detail: "OpenID Federation 1.0 · Trust Anchor",
+        role: "verifier",
       },
     ],
     facts: [
@@ -108,73 +111,29 @@ export function homePage(model: HomeModel): string {
     ],
   });
 
-  const status = pageSection(
-    html`${testFederationNotice()}
-      <div class="card">
-        <header class="panel-head">
-          <h3 class="subsection-heading">Entity Configuration</h3>
-          <span class="status-chip status-verifier">Operational</span>
-        </header>
-        <dl class="dl">
-          <dt>Entity Identifier</dt>
-          <dd><span class="data entity-ref">${model.entityId}</span></dd>
-          <dt>Issued</dt>
-          <dd>
-            <time class="data">${formatDateTime(model.entityConfiguration.issuedAt)}</time>
-          </dd>
-          <dt>Valid until</dt>
-          <dd>
-            <time class="data">${formatDateTime(model.entityConfiguration.expiresAt)}</time>
-          </dd>
-        </dl>
-      </div>`,
-    {
-      intro: {
-        id: "status",
-        title: "Trust Anchor status",
-        description: html`<p>
-          The self-signed Entity Configuration this page was rendered from, as served at
-          <span class="data">/.well-known/openid-federation</span>.
-        </p>`,
-      },
-    },
-  );
-
+  // The fetch card opens a real Subordinate Statement when one is published;
+  // the bare endpoint only answers that `sub` is missing.
+  const example = enabled[0];
+  const fetchExample =
+    example === undefined
+      ? model.endpoints.fetch
+      : `${model.endpoints.fetch}?sub=${encodeURIComponent(example.entityId)}`;
   const endpoints = pageSection(
-    html`<div class="test-table-wrap">
-      <table class="test-table stack-table">
-        <thead>
-          <tr>
-            <th scope="col">Endpoint</th>
-            <th scope="col">URL</th>
-            <th scope="col">Response</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${endpointRow(
-            "Entity Configuration",
-            model.endpoints.entityConfiguration,
-            "application/entity-statement+jwt",
-          )}
-          ${endpointRow(
-            "Fetch (federation_fetch_endpoint)",
-            model.endpoints.fetch,
-            "application/entity-statement+jwt",
-          )}
-          ${endpointRow(
-            "Subordinate listing (federation_list_endpoint)",
-            model.endpoints.list,
-            "application/json",
-          )}
-        </tbody>
-      </table>
-    </div>`,
+    html`${testFederationNotice()}
+      <nav class="link-cards" aria-label="Federation endpoints">
+        ${endpointCard("Entity Configuration", model.endpoints.entityConfiguration)}
+        ${endpointCard("Subordinate Statement (fetch)", fetchExample)}
+        ${endpointCard("Subordinate listing (list)", model.endpoints.list)}
+      </nav>`,
     {
       intro: {
         id: "endpoints",
         title: "Federation endpoints",
         aside: html`<a class="see-all" href="/docs">API docs <span aria-hidden="true">↗</span></a>`,
-        description: html`<p>Every URL is derived from the configured Entity Identifier.</p>`,
+        description: html`<p>
+          What a wallet or relying party fetches to build a Trust Chain. Every URL is derived from
+          the configured Entity Identifier.
+        </p>`,
       },
     },
   );
@@ -211,10 +170,15 @@ export function homePage(model: HomeModel): string {
         title: "Federation signing keys",
         aside: countChip(model.signingKeys.length),
         description: html`<p>
-          Only public keys are published. Relying parties must not trust these keys merely because
-          this page shows them: obtain the Trust Anchor's JWK Set from the federation operator over
-          a separate trusted channel and compare the key IDs.
-        </p>`,
+            The Trust Anchor's public JWK Set is the <span class="data">jwks</span> claim of its
+            <a href="${inspectUrl()}">Entity Configuration</a>; OpenID Federation 1.0 defines no
+            separate JWKS endpoint for it.
+          </p>
+          <p>
+            A self-signed statement proves nothing on its own: configure the Trust Anchor with keys
+            obtained from the federation operator over a trusted channel, and compare their key IDs
+            with these.
+          </p>`,
       },
     },
   );
@@ -262,7 +226,7 @@ export function homePage(model: HomeModel): string {
   return layout(model, {
     title: "Trust Anchor",
     section: "home",
-    body: html`${hero}${status}${endpoints}${keys}${subordinates}`,
+    body: html`${hero}${endpoints}${keys}${subordinates}`,
   });
 }
 
@@ -369,12 +333,12 @@ function testFederationNotice(): SafeHtml {
   </aside>`;
 }
 
-function endpointRow(label: string, url: string, mediaType: string): SafeHtml {
-  return html`<tr>
-    <td data-label="Endpoint">${label}</td>
-    <td data-label="URL"><span class="data endpoint-url">${url}</span></td>
-    <td data-label="Response"><span class="data">${mediaType}</span></td>
-  </tr>`;
+/** A link card (DESIGN.md §11) that opens the endpoint in a new tab. */
+function endpointCard(title: string, url: string): SafeHtml {
+  return html`<a class="link-card" href="${url}" target="_blank" rel="noreferrer">
+    <h3>${title}</h3>
+    <p class="link-card-url">${url}</p>
+  </a>`;
 }
 
 /** Entity types as data, one per line; a dash when there are none. */

@@ -94,7 +94,6 @@ main {
 .hero-facts dd,
 .hero-band .data,
 .entity-ref,
-.endpoint-url,
 .kid {
   overflow-wrap: anywhere;
 }
@@ -105,8 +104,7 @@ main {
 }
 
 .test-table .kid,
-.test-table .entity-ref,
-.test-table .endpoint-url {
+.test-table .entity-ref {
   font-size: var(--fs-xs);
 }
 

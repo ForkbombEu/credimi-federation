@@ -326,11 +326,24 @@ function endpointCard(title: string, url: string): SafeHtml {
   </a>`;
 }
 
-/** Entity types as data, one per line; a dash when there are none. */
+/** Role whose colours an entity type's pill takes; any other type is lavender. */
+const ENTITY_TYPE_ROLE: Readonly<Record<string, "issuer" | "verifier" | "wallet">> = {
+  openid_credential_issuer: "issuer",
+  openid_credential_verifier: "verifier",
+  openid_relying_party: "verifier",
+  openid_wallet_provider: "wallet",
+};
+
+/** Entity types as pills (DESIGN.md §14), tinted by role; a dash when there are none. */
 export function entityTypeList(entityTypes: readonly string[]): SafeHtml {
   return entityTypes.length === 0
     ? html`<span class="text-muted">—</span>`
-    : html`${entityTypes.map((type) => html`<span class="data entity-type">${type}</span>`)}`;
+    : html`<span class="entity-types"
+        >${entityTypes.map((type) => {
+          const role = Object.hasOwn(ENTITY_TYPE_ROLE, type) ? ENTITY_TYPE_ROLE[type] : "other";
+          return html`<span class="badge data entity-type-${role}">${type}</span>`;
+        })}</span
+      >`;
 }
 
 /** Key IDs as data, one per line. */

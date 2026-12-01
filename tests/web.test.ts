@@ -73,7 +73,13 @@ describe("homepage", () => {
     expect(body).toContain(key.kid);
     expect(body).toContain(ISSUER);
     expect(body).toContain(DISABLED);
-    expect(body).toContain("openid_credential_issuer");
+    // Known entity types take their role's pill; anything else the lavender one.
+    expect(body).toContain(
+      '<span class="badge data entity-type-issuer">openid_credential_issuer</span>',
+    );
+    expect(body).toContain(
+      '<span class="badge data entity-type-other">x&lt;b&gt;&amp;&quot;y</span>',
+    );
     expect(body).toContain("1 enabled of 2 registered");
   });
 

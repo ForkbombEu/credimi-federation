@@ -98,9 +98,39 @@ main {
   overflow-wrap: anywhere;
 }
 
-.kid,
-.entity-type {
+.kid {
   display: block;
+}
+
+/*
+  Entity type pills (DESIGN.md §14), one modifier per role. Text takes the
+  darker shade of each role colour: the brand badge shades of issuer and
+  verifier are below WCAG AA on their fills (directives/HITL.md hitl-0008).
+*/
+.entity-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.entity-type-issuer {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+
+.entity-type-verifier {
+  background: var(--success-bg);
+  color: var(--success-border);
+}
+
+.entity-type-wallet {
+  background: var(--wallet-bg);
+  color: var(--wallet);
+}
+
+.entity-type-other {
+  background: var(--brand-secondary);
+  color: var(--brand-primary);
 }
 
 .test-table .kid,

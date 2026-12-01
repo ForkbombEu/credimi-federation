@@ -51,8 +51,11 @@ const FEDERATION_ROUTES = [
 
 const UNSUPPORTED_METHODS = ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"] as const;
 
+// img-src admits data: URIs for the brand stylesheet's inline SVG masks (the
+// link card arrow); without it the browser drops the image and the glyph.
 const PAGE_CSP = [
   "default-src 'self'",
+  "img-src 'self' data:",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",

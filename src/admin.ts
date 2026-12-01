@@ -45,6 +45,7 @@ export interface AdminDependencies {
 /** Forms post to this origin only; everything else matches the public pages. */
 export const ADMIN_CSP = [
   "default-src 'self'",
+  "img-src 'self' data:",
   "base-uri 'none'",
   "form-action 'self'",
   "frame-ancestors 'none'",

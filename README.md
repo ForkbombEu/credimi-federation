@@ -281,11 +281,12 @@ save an invalid one.
 Anchor does, its two main actions, a three-step summary (registered entities,
 signed statements, verifiable Trust Chain) and a fact strip with the
 specification, Entity Identifier, subordinate count and expiry of the Entity
-Configuration. Below it follow a notice that this is a Credimi-operated test
-federation, one card per federation endpoint (Entity Configuration, fetch with
-a published Subordinate Statement as example, and listing) that opens it in a
-new tab, the public signing key IDs with where the JWK Set is published, and
-every registered subordinate with its entity types, status and key IDs.
+Configuration. Below it follow, on alternating lavender and white bands, a
+notice that this is a Credimi-operated test federation with every registered
+subordinate (entity types, status, key IDs), one card per federation endpoint
+(Entity Configuration, fetch with a published Subordinate Statement as
+example, and listing) that opens it in a new tab, and the public signing key
+IDs with where the JWK Set is published.
 
 Every page follows the Credimi Extras design in [DESIGN.md](DESIGN.md): the
 topbar pairs the Credimi mark with the federation name, and the footer closes

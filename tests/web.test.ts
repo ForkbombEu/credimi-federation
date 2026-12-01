@@ -183,7 +183,11 @@ describe("every HTML page", () => {
     expect(body).toContain('href="/openapi.yaml"');
     expect(body).toContain(`href="${REPOSITORY}"`);
 
-    expect(response.headers["content-security-policy"]).toMatch(/frame-ancestors 'none'/);
+    const csp = response.headers["content-security-policy"];
+    expect(csp).toMatch(/frame-ancestors 'none'/);
+    // brand/style.css draws the link card arrow with a data: SVG mask; a CSP
+    // without data: images drops it silently.
+    expect(csp).toMatch(/img-src [^;]*data:/);
     expect(response.headers["x-content-type-options"]).toBe("nosniff");
   });
 

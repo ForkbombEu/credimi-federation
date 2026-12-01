@@ -119,13 +119,13 @@ export function homePage(model: HomeModel): string {
       ? model.endpoints.fetch
       : `${model.endpoints.fetch}?sub=${encodeURIComponent(example.entityId)}`;
   const endpoints = pageSection(
-    html`${testFederationNotice()}
-      <nav class="link-cards" aria-label="Federation endpoints">
-        ${endpointCard("Entity Configuration", model.endpoints.entityConfiguration)}
-        ${endpointCard("Subordinate Statement (fetch)", fetchExample)}
-        ${endpointCard("Subordinate listing (list)", model.endpoints.list)}
-      </nav>`,
+    html`<nav class="link-cards" aria-label="Federation endpoints">
+      ${endpointCard("Entity Configuration", model.endpoints.entityConfiguration)}
+      ${endpointCard("Subordinate Statement (fetch)", fetchExample)}
+      ${endpointCard("Subordinate listing (list)", model.endpoints.list)}
+    </nav>`,
     {
+      white: true,
       intro: {
         id: "endpoints",
         title: "Federation endpoints",
@@ -184,31 +184,33 @@ export function homePage(model: HomeModel): string {
   );
 
   const subordinates = pageSection(
-    model.subordinates.length === 0
-      ? html`<div class="empty-state">
-          <p><strong>No subordinate entities are registered yet.</strong></p>
-          <p>
-            Entities join by giving the federation operator their Entity Identifier and public
-            federation keys. See the
-            <a href="${REPOSITORY_URL}#registering-a-subordinate">registration guide</a>.
-          </p>
-        </div>`
-      : html`<div class="test-table-wrap">
-          <table class="test-table stack-table">
-            <thead>
-              <tr>
-                <th scope="col">Entity Identifier</th>
-                <th scope="col">Entity types</th>
-                <th scope="col">Status</th>
-                <th scope="col">Key IDs</th>
-                <th scope="col">Subordinate Statement</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${model.subordinates.map(subordinateRow)}
-            </tbody>
-          </table>
-        </div>`,
+    html`${testFederationNotice()}${
+      model.subordinates.length === 0
+        ? html`<div class="empty-state">
+            <p><strong>No subordinate entities are registered yet.</strong></p>
+            <p>
+              Entities join by giving the federation operator their Entity Identifier and public
+              federation keys. See the
+              <a href="${REPOSITORY_URL}#registering-a-subordinate">registration guide</a>.
+            </p>
+          </div>`
+        : html`<div class="test-table-wrap">
+            <table class="test-table stack-table">
+              <thead>
+                <tr>
+                  <th scope="col">Entity Identifier</th>
+                  <th scope="col">Entity types</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Key IDs</th>
+                  <th scope="col">Subordinate Statement</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${model.subordinates.map(subordinateRow)}
+              </tbody>
+            </table>
+          </div>`
+    }`,
     {
       intro: {
         id: "subordinates",
@@ -226,7 +228,9 @@ export function homePage(model: HomeModel): string {
   return layout(model, {
     title: "Trust Anchor",
     section: "home",
-    body: html`${hero}${endpoints}${keys}${subordinates}`,
+    // Who is in the federation first, then how to reach it, then how to trust it;
+    // white sets the middle section apart from its lavender neighbours.
+    body: html`${hero}${subordinates}${endpoints}${keys}`,
   });
 }
 

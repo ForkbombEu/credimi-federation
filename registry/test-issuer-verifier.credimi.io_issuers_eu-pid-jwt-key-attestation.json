@@ -1,0 +1,18 @@
+{
+  "entity_id": "https://test-issuer-verifier.credimi.io/issuers/eu-pid-jwt-key-attestation",
+  "enabled": true,
+  "entity_types": ["openid_credential_issuer", "oauth_authorization_server"],
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "Qsa45a0vtfb5vudegBySFHo5zk3NTIxIvpIM7mDxHZA",
+        "y": "aO5ON9A_2T0kCokPNko2dwzvtYqambk9SlNY3P_FYb8",
+        "kid": "PcIGBpgi8t6SjBPzb685aknER_0N3-WXeWDaz_eeSVE",
+        "alg": "ES256",
+        "use": "sig"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "entity_id": "https://test-issuer-verifier.credimi.io/issuers/attestbook-experimental",
+  "enabled": true,
+  "entity_types": ["openid_credential_issuer", "oauth_authorization_server"],
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "LUwqtGOzh-LAXkvM77N3ym_iLt_fOIPV0jbz3TgrRLI",
+        "y": "uJH4JuvCPv5h0Zb833CpSbsfFpbxEGzxlnfHHtLbEm8",
+        "kid": "2htaskS1Nm87d5OkriTF5ZHdbgKzUv75XwKcczn3570",
+        "alg": "ES256",
+        "use": "sig"
+      }
+    ]
+  }
+}

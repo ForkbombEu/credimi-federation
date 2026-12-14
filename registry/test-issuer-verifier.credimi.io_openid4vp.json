@@ -1,0 +1,18 @@
+{
+  "entity_id": "https://test-issuer-verifier.credimi.io/openid4vp",
+  "enabled": true,
+  "entity_types": ["openid_credential_verifier"],
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "yFzCfxIfZGW9Y8ayP8uvY1DOu4xrJDiE2AvsdFHsNeA",
+        "y": "x3On90HEsHO5gLXWvBDQBjJseuFbqnvyNWU0AdmLSU0",
+        "kid": "_KQ67TZxkyYx6Dd-Aq3yx4tuREne4em4Ou4nNcFwbHw",
+        "alg": "ES256",
+        "use": "sig"
+      }
+    ]
+  }
+}

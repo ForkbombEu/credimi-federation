@@ -1,0 +1,18 @@
+{
+  "entity_id": "https://test-issuer-verifier.credimi.io/issuers/eu-pid-device-bound",
+  "enabled": true,
+  "entity_types": ["openid_credential_issuer", "oauth_authorization_server"],
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "mH-7r6lkE7mIc-KbhRD9YBEBJSp_LUrjUdbF5CeTaUE",
+        "y": "Hb1DzC_UkYLp22rdi5AoUhsFyZQy5zJrTsM1-p99mfo",
+        "kid": "4EHhXgCb5PgXAd1E9I0SxqkpQuP-NEMr_yYU-o5LF0M",
+        "alg": "ES256",
+        "use": "sig"
+      }
+    ]
+  }
+}
